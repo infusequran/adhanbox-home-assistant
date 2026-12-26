@@ -1,6 +1,5 @@
 {
   "name": "Adhan Box (Infuse Quran)",
-  "render_readme": true,
   "homeassistant": "2025.3.0",
   "zip_release": true,
   "filename": "adhanbox.zip"
