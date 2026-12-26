@@ -9,6 +9,6 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/infusequran/adhanbox-home-assistant/issues",
   "requirements": [],
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "zeroconf": ["_adhanbox._tcp.local."]
 }

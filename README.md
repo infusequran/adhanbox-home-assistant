@@ -5,6 +5,8 @@ Home Assistant finds the box by itself, then follows it live.
 
 > 🇫🇷 Version française plus bas.
 
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=infusequran&repository=adhanbox-home-assistant&category=integration)
+
 ## What you get
 
 | Entity | What it is |
@@ -25,8 +27,8 @@ Updates are pushed: the box answers the moment something changes (no polling eve
 
 Needs an Adhan Box with service **0.8.0** or newer (it announces itself on the Wi-Fi).
 
-**With HACS:** HACS → ⋮ → *Custom repositories* → this repository's address, type *Integration* → install
-*Adhan Box* → restart Home Assistant.
+**With HACS:** the button above (or HACS → ⋮ → *Custom repositories* → this repository's address, type
+*Integration*) → install *Adhan Box* → restart Home Assistant.
 
 **By hand:** copy `custom_components/adhanbox` into your Home Assistant's `config/custom_components/`, restart.
 
@@ -66,7 +68,7 @@ Home Assistant la trouve tout seul, puis la suit en direct.
 et son heure, la date hégirienne, ce que joue la box (Coran, sourate, verset et son texte, invocation…), et les
 événements `adhanbox_adhan_started` / `adhanbox_adhan_ended`.
 
-**Installer :** il faut une Adhan Box avec le service **0.8.0** ou plus récent. HACS → ⋮ → *Dépôts personnalisés* →
+**Installer :** il faut une Adhan Box avec le service **0.8.0** ou plus récent. Le bouton *Open in HACS* en haut, ou HACS → ⋮ → *Dépôts personnalisés* →
 l'adresse de ce dépôt, type *Intégration* → installer *Adhan Box* → redémarrer Home Assistant. Ou à la main : copier
 `custom_components/adhanbox` dans `config/custom_components/`, puis redémarrer. Ensuite *Paramètres → Appareils et
 services* : la box apparaît dans *Découvert*, appuyez sur *Ajouter* (sinon *Ajouter une intégration → Adhan Box* et
