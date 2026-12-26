@@ -1,0 +1,73 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add an Adhan Box",
+        "description": "Your Adhan Box is usually found by itself on the Wi-Fi. If it isn't, enter its address (the Infuse Quran app shows it).",
+        "data": {
+          "host": "Address (IP)",
+          "port": "Port"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Adhan Box found",
+        "description": "Add {name} ({host}) to Home Assistant?"
+      }
+    },
+    "error": {
+      "cannot_connect": "No Adhan Box answers at this address. Is it on, on the same Wi-Fi?"
+    },
+    "abort": {
+      "already_configured": "This Adhan Box is already added.",
+      "cannot_connect": "No Adhan Box answers at this address. Is it on, on the same Wi-Fi?",
+      "not_ipv4": "Only IPv4 addresses are supported."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fajr": {
+        "name": "Fajr"
+      },
+      "dhuhr": {
+        "name": "Dhuhr"
+      },
+      "asr": {
+        "name": "Asr"
+      },
+      "maghrib": {
+        "name": "Maghrib"
+      },
+      "isha": {
+        "name": "Isha"
+      },
+      "next_prayer": {
+        "name": "Next prayer",
+        "state": {
+          "fajr": "Fajr",
+          "dhuhr": "Dhuhr",
+          "asr": "Asr",
+          "maghrib": "Maghrib",
+          "isha": "Isha"
+        }
+      },
+      "next_prayer_time": {
+        "name": "Next prayer time"
+      },
+      "hijri_date": {
+        "name": "Hijri date"
+      },
+      "playing": {
+        "name": "Playing"
+      },
+      "sunrise": {
+        "name": "Sunrise"
+      }
+    },
+    "binary_sensor": {
+      "adhan": {
+        "name": "Adhan"
+      }
+    }
+  }
+}

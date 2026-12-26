@@ -1,0 +1,23 @@
+# A GitHub release (tag v0.1.0-beta.1…) attaches adhanbox.zip, which HACS installs.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version in the manifest must match the tag
+        run: |
+          v=$(python3 -c "import json; print(json.load(open('custom_components/adhanbox/manifest.json'))['version'])")
+          [ "v$v" = "${{ github.event.release.tag_name }}" ] || { echo "manifest $v != tag ${{ github.event.release.tag_name }}"; exit 1; }
+      - run: cd custom_components/adhanbox && zip -r ../../adhanbox.zip . -x '__pycache__/*'
+      - run: gh release upload "${{ github.event.release.tag_name }}" adhanbox.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

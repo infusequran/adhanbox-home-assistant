@@ -1,0 +1,13 @@
+{
+  "domain": "adhanbox",
+  "name": "Adhan Box (Infuse Quran)",
+  "codeowners": ["@infusequran"],
+  "config_flow": true,
+  "documentation": "https://github.com/infusequran/adhanbox-home-assistant",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/infusequran/adhanbox-home-assistant/issues",
+  "requirements": [],
+  "version": "0.1.0-beta.1",
+  "zeroconf": ["_adhanbox._tcp.local."]
+}

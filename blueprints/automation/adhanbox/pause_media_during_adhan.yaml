@@ -1,0 +1,89 @@
+blueprint:
+  name: Adhan Box - pause the TV during the adhan
+  description: >-
+    When the adhan starts, pauses the players that are playing, and resumes them when it ends.
+    A player that was already paused (nobody watching) is left alone and does not start again
+    by itself. Needs a player whose state says "playing" or "paused" (Google Cast, Android TV,
+    Plex, Kodi, Jellyfin...).
+
+    Quand l'adhan commence, met en pause les lecteurs qui jouent, et les relance à la fin.
+    Un lecteur déjà en pause (personne devant) n'est pas touché et ne repart pas tout seul.
+  domain: automation
+  source_url: https://github.com/infusequran/adhanbox-home-assistant/blob/main/blueprints/automation/adhanbox/pause_media_during_adhan.yaml
+  input:
+    adhan:
+      name: Adhan
+      description: The Adhan Box's "Adhan" sensor.
+      selector:
+        entity:
+          filter:
+            - integration: adhanbox
+              domain: binary_sensor
+    players:
+      name: Players / Lecteurs
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: media_player
+    resume:
+      name: Resume after the adhan / Relancer après l'adhan
+      default: true
+      selector:
+        boolean:
+    max_wait:
+      name: Give up resuming after / Ne plus relancer après
+      description: If the adhan "ends" later than this (box unplugged...), nothing is resumed.
+      default: 20
+      selector:
+        number:
+          min: 5
+          max: 60
+          unit_of_measurement: min
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input adhan
+    from: "off"
+    to: "on"
+
+variables:
+  players: !input players
+  resume: !input resume
+  max_wait: !input max_wait
+  # Only what is really playing now: a paused film stays paused, and will not be resumed.
+  was_playing: "{{ expand(players) | selectattr('state', 'eq', 'playing') | map(attribute='entity_id') | list }}"
+
+conditions:
+  - condition: template
+    value_template: "{{ was_playing | count > 0 }}"
+
+actions:
+  - action: media_player.media_pause
+    target:
+      entity_id: "{{ was_playing }}"
+  - if:
+      - condition: template
+        value_template: "{{ resume }}"
+    then:
+      - wait_for_trigger:
+          - trigger: state
+            entity_id: !input adhan
+            to: "off"
+        timeout:
+          minutes: "{{ max_wait }}"
+        continue_on_timeout: false
+      # Resume only those still paused: one somebody stopped, turned off or already restarted is left as it is.
+      - repeat:
+          for_each: "{{ was_playing }}"
+          sequence:
+            - if:
+                - condition: template
+                  value_template: "{{ is_state(repeat.item, 'paused') }}"
+              then:
+                - action: media_player.media_play
+                  target:
+                    entity_id: "{{ repeat.item }}"
