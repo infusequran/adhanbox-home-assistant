@@ -12,7 +12,7 @@ jobs:
   zip:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Version in the manifest must match the tag
         run: |
           v=$(python3 -c "import json; print(json.load(open('custom_components/adhanbox/manifest.json'))['version'])")

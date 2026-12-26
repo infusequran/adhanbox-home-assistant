@@ -1,6 +1,7 @@
 {
   "domain": "adhanbox",
   "name": "Adhan Box (Infuse Quran)",
+  "categories": ["media_entertainment.speakers_audio", "productivity_information"],
   "codeowners": ["@infusequran"],
   "config_flow": true,
   "documentation": "https://github.com/infusequran/adhanbox-home-assistant",
